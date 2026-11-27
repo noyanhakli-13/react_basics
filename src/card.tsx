@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './Card.module.css'
 
 type Props = {
@@ -10,10 +10,16 @@ type Props = {
 
 export default function Card({ name, Position, image, rating }: Props) {
   const [isInSquad, setIsInSquad] = useState(false)
-  const [currentRating, setCurrentRating] = useState(rating) // Speichert das Rating und ermöglicht, es zu ändern.
+  const [currentRating, setCurrentRating] = useState(Math.round(rating))
 
   const [spiele] = useState(() => Math.floor(Math.random() * 100))
   const [tore] = useState(() => Math.floor(Math.random() * 30)) // die daten werden nur beim neuladen der seite geändert
+
+  useEffect(() => {
+    if (currentRating > 9) {
+      alert('Sehr guter Spieler')
+    }
+  }, [currentRating])
 
   return (
     <article className={styles.card}>
